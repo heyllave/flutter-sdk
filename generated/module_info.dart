@@ -1,0 +1,168 @@
+//
+// AUTO-GENERATED FILE, DO NOT MODIFY!
+//
+// @dart=2.18
+
+// ignore_for_file: unused_element, unused_import
+// ignore_for_file: always_put_required_named_parameters_first
+// ignore_for_file: constant_identifier_names
+// ignore_for_file: lines_longer_than_80_chars
+
+part of openapi.api;
+
+class ModuleInfo {
+  /// Returns a new [ModuleInfo] instance.
+  ModuleInfo({
+    this.dollarSchema,
+    this.config,
+    required this.enabled,
+    required this.name,
+    required this.type,
+    required this.version,
+  });
+
+  /// A URL to the JSON Schema for this object.
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  String? dollarSchema;
+
+  ///
+  /// Please note: This property should have been non-nullable! Since the specification file
+  /// does not include a default value (using the "default:" property), however, the generated
+  /// source code must fall back to having a nullable type.
+  /// Consider adding a "default:" property in the specification file to hide this note.
+  ///
+  Object? config;
+
+  bool enabled;
+
+  String name;
+
+  String type;
+
+  String version;
+
+  @override
+  bool operator ==(Object other) => identical(this, other) || other is ModuleInfo &&
+    other.dollarSchema == dollarSchema &&
+    other.config == config &&
+    other.enabled == enabled &&
+    other.name == name &&
+    other.type == type &&
+    other.version == version;
+
+  @override
+  int get hashCode =>
+    // ignore: unnecessary_parenthesis
+    (dollarSchema == null ? 0 : dollarSchema!.hashCode) +
+    (config == null ? 0 : config!.hashCode) +
+    (enabled.hashCode) +
+    (name.hashCode) +
+    (type.hashCode) +
+    (version.hashCode);
+
+  @override
+  String toString() => 'ModuleInfo[dollarSchema=$dollarSchema, config=$config, enabled=$enabled, name=$name, type=$type, version=$version]';
+
+  Map<String, dynamic> toJson() {
+    final json = <String, dynamic>{};
+    if (this.dollarSchema != null) {
+      json[r'$schema'] = this.dollarSchema;
+    } else {
+      json[r'$schema'] = null;
+    }
+    if (this.config != null) {
+      json[r'config'] = this.config;
+    } else {
+      json[r'config'] = null;
+    }
+      json[r'enabled'] = this.enabled;
+      json[r'name'] = this.name;
+      json[r'type'] = this.type;
+      json[r'version'] = this.version;
+    return json;
+  }
+
+  /// Returns a new [ModuleInfo] instance and imports its values from
+  /// [value] if it's a [Map], null otherwise.
+  // ignore: prefer_constructors_over_static_methods
+  static ModuleInfo? fromJson(dynamic value) {
+    if (value is Map) {
+      final json = value.cast<String, dynamic>();
+
+      // Ensure that the map contains the required keys.
+      // Note 1: the values aren't checked for validity beyond being non-null.
+      // Note 2: this code is stripped in release mode!
+      assert(() {
+        requiredKeys.forEach((key) {
+          assert(json.containsKey(key), 'Required key "ModuleInfo[$key]" is missing from JSON.');
+          assert(json[key] != null, 'Required key "ModuleInfo[$key]" has a null value in JSON.');
+        });
+        return true;
+      }());
+
+      return ModuleInfo(
+        dollarSchema: mapValueOfType<String>(json, r'$schema'),
+        config: mapValueOfType<Object>(json, r'config'),
+        enabled: mapValueOfType<bool>(json, r'enabled')!,
+        name: mapValueOfType<String>(json, r'name')!,
+        type: mapValueOfType<String>(json, r'type')!,
+        version: mapValueOfType<String>(json, r'version')!,
+      );
+    }
+    return null;
+  }
+
+  static List<ModuleInfo> listFromJson(dynamic json, {bool growable = false,}) {
+    final result = <ModuleInfo>[];
+    if (json is List && json.isNotEmpty) {
+      for (final row in json) {
+        final value = ModuleInfo.fromJson(row);
+        if (value != null) {
+          result.add(value);
+        }
+      }
+    }
+    return result.toList(growable: growable);
+  }
+
+  static Map<String, ModuleInfo> mapFromJson(dynamic json) {
+    final map = <String, ModuleInfo>{};
+    if (json is Map && json.isNotEmpty) {
+      json = json.cast<String, dynamic>(); // ignore: parameter_assignments
+      for (final entry in json.entries) {
+        final value = ModuleInfo.fromJson(entry.value);
+        if (value != null) {
+          map[entry.key] = value;
+        }
+      }
+    }
+    return map;
+  }
+
+  // maps a json object with a list of ModuleInfo-objects as value to a dart map
+  static Map<String, List<ModuleInfo>> mapListFromJson(dynamic json, {bool growable = false,}) {
+    final map = <String, List<ModuleInfo>>{};
+    if (json is Map && json.isNotEmpty) {
+      // ignore: parameter_assignments
+      json = json.cast<String, dynamic>();
+      for (final entry in json.entries) {
+        map[entry.key] = ModuleInfo.listFromJson(entry.value, growable: growable,);
+      }
+    }
+    return map;
+  }
+
+  /// The list of required keys that must be present in a JSON.
+  static const requiredKeys = <String>{
+    'enabled',
+    'name',
+    'type',
+    'version',
+  };
+}
+
