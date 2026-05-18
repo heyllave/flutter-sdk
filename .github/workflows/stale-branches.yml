@@ -16,25 +16,26 @@ jobs:
       - name: Delete branches older than 30 days
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
           set -uo pipefail
-          DEFAULT=$(gh api "/repos/${{ github.repository }}" --jq .default_branch)
-          PROTECTED=$(gh api "/repos/${{ github.repository }}/branches?protected=true" --jq '.[].name')
-          PR_BRANCHES=$(gh pr list --state open --json headRefName --jq '.[].headRefName')
+          DEFAULT=$(gh api "/repos/$REPO" --jq .default_branch)
+          PROTECTED=$(gh api "/repos/$REPO/branches?protected=true" --jq '.[].name')
+          PR_BRANCHES=$(gh pr list --repo "$REPO" --state open --json headRefName --jq '.[].headRefName')
           CUTOFF=$(date -d '30 days ago' +%s)
 
-          gh api --paginate "/repos/${{ github.repository }}/branches" --jq '.[].name' | while read b; do
+          gh api --paginate "/repos/$REPO/branches" --jq '.[].name' | while read b; do
             [ -z "$b" ] && continue
             [ "$b" = "$DEFAULT" ] && continue
             grep -qFx "$b" <<<"$PROTECTED" && { echo "skip $b (protected)"; continue; }
             grep -qFx "$b" <<<"$PR_BRANCHES" && { echo "skip $b (open PR)"; continue; }
 
-            last=$(gh api "/repos/${{ github.repository }}/commits/$b" --jq '.commit.author.date')
+            last=$(gh api "/repos/$REPO/commits/$b" --jq '.commit.author.date')
             last_ts=$(date -d "$last" +%s)
 
             if [ "$last_ts" -lt "$CUTOFF" ]; then
               echo "Deleting $b (last commit: $last)"
-              gh api -X DELETE "/repos/${{ github.repository }}/git/refs/heads/$b"
+              gh api -X DELETE "/repos/$REPO/git/refs/heads/$b"
             else
               echo "keep $b (recent: $last)"
             fi
